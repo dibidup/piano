@@ -12293,6 +12293,8 @@ if ('serviceWorker' in navigator && /^https:$/.test(location.protocol) && !/clau
 if (MODE !== 'bass') { let wasN = innerWidth < 700; addEventListener('resize', () => { const n = innerWidth < 700; if (n !== wasN && !playing && $('score')) { wasN = n; drawScore(); } }); }
 
 
+window.ACT_CFG = {"book": "pz", "store": "pz-codes", "thumbs": "act/", "boxes": {"16": [71.5, 18.1, 11.1, 8.5], "25": [71.6, 18.1, 11.2, 8.5], "34": [71.6, 18.1, 11.2, 8.5], "43": [71.5, 18.1, 11.1, 8.5], "53": [71.6, 11.9, 11.2, 8.5], "62": [71.6, 18.1, 11.2, 8.5], "71": [71.5, 18.1, 11.1, 8.5], "82": [71.6, 18.0, 11.2, 8.6], "91": [71.5, 18.1, 11.1, 8.5], "101": [71.6, 11.9, 11.2, 8.5], "105": [71.6, 24.2, 11.2, 8.5]}, "open": ["pl01"], "ask": [{"sid": "pl02", "ch": 2, "page": 16, "title": "Both Hands Together"}, {"sid": "pl03", "ch": 3, "page": 25, "title": "Rhythm and Ties"}, {"sid": "pl04", "ch": 4, "page": 34, "title": "A New Position and a New Key"}, {"sid": "pl05", "ch": 5, "page": 43, "title": "Your First Chords"}, {"sid": "pl06", "ch": 6, "page": 53, "title": "Minor Sounds"}, {"sid": "pl07", "ch": 7, "page": 62, "title": "Left-Hand Patterns"}, {"sid": "pl08", "ch": 8, "page": 71, "title": "Blues and Swing"}, {"sid": "pl09", "ch": 9, "page": 82, "title": "Chord Progressions"}, {"sid": "pl10", "ch": 10, "page": 91, "title": "Reading and Recital"}, {"sid": "pl11", "ch": 11, "page": 101, "title": "Reference"}, {"sid": "pl12", "ch": 12, "page": 105, "title": "Scales, Arpeggios and Chords"}]};
+(function(A){A.pools={};A.ask.concat([{sid:'pl01'}]).forEach(function(x){A.pools[x.sid]=A.ask.filter(function(a){return a.sid!==x.sid})});A.pool=function(s){return s}})(window.ACT_CFG);
 // ---------------- activación del libro (una sola vez por dispositivo) ----------------
 // El primer código fuera de la muestra no abre nada todavía: la app pide escanear (dentro de la app)
 // el código de una página concreta del libro, elegida al azar entre capítulos que no salen en la
@@ -12367,10 +12369,10 @@ if (MODE !== 'bass') { let wasN = innerWidth < 700; addEventListener('resize', (
     ov.innerHTML = '<div id="act-box" role="dialog" aria-label="Activate your book">' +
       '<div class="eb">One-time step · Activate your book</div><h2>Now scan<span>page ' + q.page + '</span></h2>' +
       (wrong ? '<p id="act-wrong">That is a different code. Look for page ' + q.page + '.</p>' : '') +
-      '<div id="act-vis">' + thumb + '<div id="act-pg"><small>Page ' + q.page + ' is the first page of</small><strong>' + U + ' ' + q.ch + '</strong><small>' + q.title + '</small><small class="tip">The code is at the top, in the gold box.</small></div></div>' +
+      '<div id="act-vis">' + thumb + '<div id="act-pg"><small>Page ' + q.page + ' is the first page of</small><strong>' + U + ' ' + q.ch + '</strong><small>' + q.title + '</small><small class="tip">The code is at the top right of the page.</small></div></div>' +
       '<ol id="act-steps"><li><span>1</span><div>Open the book at page ' + q.page + '.</div></li>' +
       '<li><span>2</span><div>Tap <b>Scan the code</b> below.</div></li>' +
-      '<li><span>3</span><div>Point the camera at the code in the gold box. Done: the whole book opens.</div></li></ol>' +
+      '<li><span>3</span><div>Point the camera at the code at the top right of the page. Done: the whole book opens.</div></li></ol>' +
       '<button type="button" class="go" data-a="scan"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>Scan the code</button>' +
       '<button type="button" class="lnk" data-a="later">Not now</button>' +
       '<p class="help">Only needed once on this device. Help: hello@dibidup.com</p></div>';
